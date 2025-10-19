@@ -1,0 +1,16 @@
+# Compiled class files
+*.class
+/build/
+/bin/
+
+# Eclipse specific files
+.settings/
+.classpath
+.project
+
+# Tomcat deployment
+/target/
+
+# OS specific
+.DS_Store
+Thumbs.db
