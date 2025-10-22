@@ -10,7 +10,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import model.dao.CategorybakDAO;
+import model.dao.CategoryDAO;
 import model.entity.CategoryBean;
 
 @WebServlet("/CategoryListServlet")
@@ -24,7 +24,7 @@ public class CategoryListServlet extends HttpServlet {
 		response.setContentType("text/html; charset=UTF-8");
 		
 		try {
-			CategorybakDAO categoryDAO = new CategorybakDAO();
+			CategoryDAO categoryDAO = new CategoryDAO();
 			
 			List<CategoryBean> categoryList = categoryDAO.getAllCategories();
 			
