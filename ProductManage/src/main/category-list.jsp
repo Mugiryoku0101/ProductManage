@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.List" %>
 <%@ page import="model.entity.CategoryBean" %>
-<!DOCTYPE html>
+<!DOCTYPA html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -9,44 +9,64 @@
 <style>
 body {
 font-family: Arial, sans-serif;
-margin: 20px;
+max-width: 800px;
+margin: 50px auto;
+padding: 20px;
 }
 h1 {
-font-size: 24px;
+color: #333;
+border-bottom: 2px solid #4CAF50;
+padding-bottom: 10px;
+}
+.header {
+display: flex;
+justify-content: space-between;
+align-items: center;
 margin-bottom: 20px;
+}
+.btn-add {
+background-color: #4CA50;
+color: white;
+padding: 10px 20px;
+text-decoretion: none;
+cursor: pointer;
+font-size: 14px;
+}
+.btn-add:hover {
+background-color: #45a049;
 }
 table {
+width: 100%;
 border-collapse: collapse;
-width: 400px;
+margin-top: 20px;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 th, td {
-border: 1px solid #000;
-padding: 8px;
+padding 12px;
 text-align: left;
+border-bottom: 1px solid #ddd;
 }
 th {
-background-color: #f0f0f0;
+background-color #4CAF50;
+color: whote;
 font-weight: bold;
 }
-.error {
-color: red;
-margin-bottom: 20px;
+tr:hover {
+background-color: #f5f5f5;
+}
+.no-data {
+text-align: center;
+padding: 20px;
+color: #666;
 }
 </style>
 </head>
 <body>
+<div class="header">
 <h1>カテゴリリスト</h1>
+<a href="CategoryAddServlet" class="btn-add">+ 新規追加</a>
+</div>
 
-<%-- エラーメッセージの表示 --%>
-<% String errorMessage = (String) request.getAttribute("errorMessage"); %>
-<% if (errorMessage != null) { %>
-<div class="error"><%= errorMessage %></div>
-<% } %>
-
-<%-- カテゴリリスト表示 --%>
-<% List<CategoryBean> categoryList = (List<CategoryBean>) request.getAttribute("categoryList"); %>
-
-<% if (categoryList != null && !categoryList.isEmpty()) { %>
 <table>
 <thead>
 <tr>
@@ -55,17 +75,25 @@ margin-bottom: 20px;
 </tr>
 </thead>
 <tbody>
-<% for (CategoryBean category : categoryList) { %>
+<%
+List<CategoryBean> categoryList = (List<CategoryBean>) request.getAttribute("categoryList");
+if (categoryList != null && !categoryList.isEmpty()) {
+	for (CategoryBean category : categoryList) {
+%>
 <tr>
 <td><%= category.getCategoryId() %></td>
 <td><%= category.getCategoryName() %></td>
 </tr>
+<%
+	}
+} else {
+%>
+<tr>
+<td colspan="2" class="no-data">カテゴリが登録されていません</td>
+</tr>
 <% } %>
 </tbody>
 </table>
-<% } else if (errorMessage == null) { %>
-<p>カテゴリ情報がありません。</p>
-<% } %>
-
 </body>
 </html>
+
