@@ -1,34 +1,36 @@
-package model.entity;
+package model;
 
-import java.io.Serializable;
+public class Category {
 
-public class CategoryBean implements Serializable {
-	private static final long serialVersionUID = 1L;
-	
-	private int categoryId;
+	public int categoryId;
 	private String categoryName;
-	
-	public CategoryBean() {
+
+	public Category() {
 	}
-	
-	public CategoryBean(int categoryId, String categoryName) {
+
+	public Category(int categoryId, String categoryName) {
 		this.categoryId = categoryId;
 		this.categoryName = categoryName;
 	}
-	
+
 	public int getCategoryId() {
 		return categoryId;
 	}
-	
+
 	public void setCategoryId(int categoryId) {
 		this.categoryId = categoryId;
 	}
-	
+
 	public String getCategoryName() {
 		return categoryName;
 	}
-	
+
 	public void setCategoryName(String categoryName) {
 		this.categoryName = categoryName;
+	}
+
+	@Override
+	public String toString() {
+		return "Category [categoryId=" + categoryId + ",categoryName=" + categoryName + "]";
 	}
 }
